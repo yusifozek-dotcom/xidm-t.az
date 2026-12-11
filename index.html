@@ -1,0 +1,524 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karyera Dəstək — İş Axtarışınızı Daha Asan Edin</title><meta name="theme-color" content="#050d21"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>*,*::before,*::after{box-sizing:border-box} h1,h2,p{margin:0} a{color:inherit}
+
+:root {
+  --bg: #050d21;
+  --electric: #3b7bff;
+  --electric-soft: #9dbcff;
+  --text: #ffffff;
+  --muted: #9aaccb;
+  --font: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 40% at 50% -5%, rgba(59, 123, 255, 0.38) 0%, rgba(59, 123, 255, 0) 70%),
+    radial-gradient(40% 30% at 0% 55%, rgba(59, 123, 255, 0.12) 0%, rgba(59, 123, 255, 0) 70%),
+    radial-gradient(40% 30% at 100% 85%, rgba(59, 123, 255, 0.12) 0%, rgba(59, 123, 255, 0) 70%),
+    linear-gradient(180deg, #050d21 0%, #07142f 55%, #050d21 100%);
+}
+
+/* soft grid fading out below the hero */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 620px;
+  background-image:
+    linear-gradient(rgba(157, 188, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 188, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  padding: 64px 20px 64px;
+  text-align: center;
+}
+
+.hero__inner {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 20px 7px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.brand__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(145deg, #74a3ff 0%, #3b7bff 55%, #1f4fd1 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 8px 22px -6px rgba(59, 123, 255, 0.95);
+}
+
+.brand__name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.hero__title {
+  margin: 40px 0 0;
+  font-size: clamp(2.25rem, 8.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  color: #fff;
+}
+
+.hero__title span {
+  display: block;
+  background: linear-gradient(95deg, #cfe0ff 0%, #7aa6ff 45%, #3b7bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__text {
+  margin: 24px auto 0;
+  max-width: 520px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ================= SERVICES ================= */
+.services {
+  position: relative;
+  padding: 24px 20px 96px;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (min-width: 680px) {
+  .card__title {
+    min-height: 2.6em;
+  }
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1040px) {
+  .services__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .hero {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+/* ================= CARD (single design system) ================= */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 30px;
+  border: 1px solid transparent;
+  border-radius: 28px;
+  /* glass surface + hairline gradient border */
+  background:
+    linear-gradient(165deg, rgba(20, 38, 80, 0.92) 0%, rgba(9, 22, 52, 0.94) 100%) padding-box,
+    linear-gradient(160deg, rgba(120, 165, 255, 0.5) 0%, rgba(120, 165, 255, 0.12) 38%, rgba(120, 165, 255, 0.08) 100%) border-box;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px -30px rgba(0, 0, 0, 0.75);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+}
+
+/* same soft blue light in the corner on every card */
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -110px;
+  right: -110px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 123, 255, 0.28) 0%, rgba(59, 123, 255, 0) 68%);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.08) inset,
+      0 36px 70px -30px rgba(59, 123, 255, 0.55);
+  }
+}
+
+.card__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(145deg, #5b92ff 0%, #2f66f0 55%, #1d46c4 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 14px 26px -10px rgba(59, 123, 255, 0.9);
+}
+
+.card__svg {
+  width: 26px;
+  height: 26px;
+}
+
+.card__num {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(157, 188, 255, 0.55);
+}
+
+.card__title {
+  position: relative;
+  margin: 28px 0 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.card__text {
+  position: relative;
+  margin: 12px 0 28px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.card__foot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card__actions .btn {
+  width: 100%;
+}
+
+.card__foot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(120, 165, 255, 0.4) 0%, rgba(120, 165, 255, 0.1) 45%, rgba(120, 165, 255, 0.1) 100%);
+}
+
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.price__value {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.price__unit {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--electric-soft);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(180deg, #5190ff 0%, #2a62ec 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 14px 26px -12px rgba(59, 123, 255, 0.95);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--electric-soft);
+  outline-offset: 3px;
+}
+
+@media (max-width: 400px) {
+  .card {
+    padding: 26px 22px;
+  }
+  .btn {
+    padding: 0 15px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .btn {
+    transition: none;
+  }
+}
+
+/* ---------- ikinci düymə (Daha çox məlumat / Geri) ---------- */
+.btn--ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 1px rgba(157, 188, 255, 0.28) inset;
+}
+
+.btn--ghost::after {
+  display: none;
+}
+
+.btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+  filter: none;
+  box-shadow: 0 0 0 1px rgba(157, 188, 255, 0.5) inset;
+}
+
+/* ================= DETAIL PAGE ================= */
+.detail {
+  position: relative;
+  padding: 28px 20px 96px;
+}
+
+.detail__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.detail__bar {
+  margin-bottom: 20px;
+}
+
+.btn--back {
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 36px;
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background:
+    linear-gradient(165deg, rgba(20, 38, 80, 0.92) 0%, rgba(9, 22, 52, 0.94) 100%) padding-box,
+    linear-gradient(160deg, rgba(120, 165, 255, 0.5) 0%, rgba(120, 165, 255, 0.12) 38%, rgba(120, 165, 255, 0.08) 100%) border-box;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px -30px rgba(0, 0, 0, 0.75);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -110px;
+  right: -110px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 123, 255, 0.28) 0%, rgba(59, 123, 255, 0) 68%);
+  pointer-events: none;
+}
+
+.panel__title {
+  margin: 28px 0 0;
+  font-size: clamp(1.6rem, 5.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.panel__text {
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.panel__outcome {
+  margin: 28px 0 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(120, 165, 255, 0.22);
+  border-radius: 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #dbe6ff;
+  background: rgba(59, 123, 255, 0.1);
+}
+
+.panel__outcome strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.panel__foot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 32px;
+  padding-top: 26px;
+}
+
+.panel__foot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(120, 165, 255, 0.4) 0%, rgba(120, 165, 255, 0.1) 100%);
+}
+
+.panel__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.panel__price-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.panel__foot .btn {
+  width: 100%;
+}
+
+@media (min-width: 680px) {
+  .panel {
+    padding: 48px;
+  }
+  .panel__foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel__foot .btn {
+    width: auto;
+    min-width: 220px;
+  }
+}
+
+.brand,
+.brand:hover {
+  text-decoration: none;
+}
+
+[hidden]{display:none!important}
+</style></head><body><div data-view=""><div class="page"><header class="hero"><div class="hero__inner"><h1 class="hero__title">İş Axtarışınızı <span>Daha Asan Edin</span></h1><p class="hero__text">CV-dən müsahibəyə qədər hər mərhələdə yanınızdayıq.</p></div></header><main class="services" aria-label="Xidmətlər"><div class="services__grid"><article class="card"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><circle cx="12" cy="11.5" r="2.2"></circle><path d="M8.5 18c.5-2 1.8-3 3.5-3s3 1 3.5 3"></path></svg></span><span class="card__num">01</span></div><h2 class="card__title">Peşəkar CV hazırlanması və təkmilləşdirilməsi</h2><p class="card__text">İş təcrübənizə və bacarıqlarınıza uyğun, işəgötürənlər üçün səliqəli və peşəkar CV hazırlayırıq.</p><div class="card__foot"><span class="price"><span class="price__value">10</span><span class="price__unit">AZN</span></span><div class="card__actions"><a class="btn btn--ghost" href="#/xidmet/1">Daha çox məlumat<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn" href="https://wa.me/994995178505?text=Salam.%20Pe%C5%9F%C9%99kar%20CV%20haz%C4%B1rlanmas%C4%B1%20v%C9%99%20t%C9%99kmill%C9%99%C5%9Fdirilm%C9%99si%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></div></article><article class="card"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path><path d="m7.8 10.6 2.1 2.1 3.6-3.9"></path></svg></span><span class="card__num">02</span></div><h2 class="card__title">Şəxsə uyğun vakansiyaların axtarışı</h2><p class="card__text">Təcrübənizə, bacarıqlarınıza və istədiyiniz maaşa uyğun 10 iş elanını sizin üçün tapırıq.</p><div class="card__foot"><span class="price"><span class="price__value">15</span><span class="price__unit">AZN</span></span><div class="card__actions"><a class="btn btn--ghost" href="#/xidmet/2">Daha çox məlumat<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn" href="https://wa.me/994995178505?text=Salam.%20%C5%9E%C9%99xs%C9%99%20uy%C4%9Fun%20vakansiyalar%C4%B1n%20axtar%C4%B1%C5%9F%C4%B1%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></div></article><article class="card"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><path d="M12 20H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7l4 4v3"></path><path d="M13 3v4h4"></path><path d="M8.5 12H11M8.5 15.5H10.5"></path><path d="m21 13-7.5 7-1.2-3.3L9 15.5z"></path><path d="m21 13-8.7 3.7"></path></svg></span><span class="card__num">03</span></div><h2 class="card__title">Vakansiyaya uyğun müraciət paketi</h2><p class="card__text">Seçdiyiniz iş elanına uyğun müraciət mətni və işəgötürənə göndərmək üçün hazır mesaj hazırlayırıq.</p><div class="card__foot"><span class="price"><span class="price__value">7</span><span class="price__unit">AZN</span></span><div class="card__actions"><a class="btn btn--ghost" href="#/xidmet/3">Daha çox məlumat<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn" href="https://wa.me/994995178505?text=Salam.%20Vakansiyaya%20uy%C4%9Fun%20m%C3%BCraci%C9%99t%20paketi%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></div></article><article class="card"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><g transform="translate(.5 4.5) scale(.8)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></g><path d="M14.5 3.5a6 6 0 0 1 6 6"></path><path d="M14.5 7a2.5 2.5 0 0 1 2.5 2.5"></path></svg></span><span class="card__num">04</span></div><h2 class="card__title">Telefon müsahibəsinə hazırlıq</h2><p class="card__text">İşəgötürənlə telefon danışığında verilə biləcək sualları və onlara necə cavab verməli olduğunuzu öyrədirik.</p><div class="card__foot"><span class="price"><span class="price__value">7</span><span class="price__unit">AZN</span></span><div class="card__actions"><a class="btn btn--ghost" href="#/xidmet/4">Daha çox məlumat<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn" href="https://wa.me/994995178505?text=Salam.%20Telefon%20m%C3%BCsahib%C9%99sin%C9%99%20haz%C4%B1rl%C4%B1q%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></div></article><article class="card"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><path d="M4 4.5h10a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1H8.5L5.5 15v-3H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z"></path><path d="M18 9h1.5a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H18.5V20l-3-3.5H11a1 1 0 0 1-1-1V15"></path><path d="M6.5 8h5"></path></svg></span><span class="card__num">05</span></div><h2 class="card__title">İş müsahibəsinə hazırlıq</h2><p class="card__text">İş müsahibəsində verilə biləcək suallara hazırlaşmağınıza və düzgün cavab verməyinizə kömək edirik.</p><div class="card__foot"><span class="price"><span class="price__value">10</span><span class="price__unit">AZN</span></span><div class="card__actions"><a class="btn btn--ghost" href="#/xidmet/5">Daha çox məlumat<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn" href="https://wa.me/994995178505?text=Salam.%20%C4%B0%C5%9F%20m%C3%BCsahib%C9%99sin%C9%99%20haz%C4%B1rl%C4%B1q%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></div></article><article class="card"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><rect x="2" y="3" width="16" height="9" rx="1.5"></rect><circle cx="10" cy="7.5" r="2"></circle><path d="M5 7.5h.01M15 7.5h.01"></path><circle cx="17" cy="17" r="4.5"></circle><path d="m14.8 17 1.5 1.5 2.9-3"></path></svg></span><span class="card__num">06</span></div><h2 class="card__title">Maaş danışıqları və iş təklifinin qiymətləndirilməsi</h2><p class="card__text">İş təklifini dəyərləndirməyə və daha yaxşı maaş istəmək üçün düzgün danışmağa kömək edirik.</p><div class="card__foot"><span class="price"><span class="price__value">5</span><span class="price__unit">AZN</span></span><div class="card__actions"><a class="btn btn--ghost" href="#/xidmet/6">Daha çox məlumat<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn" href="https://wa.me/994995178505?text=Salam.%20Maa%C5%9F%20dan%C4%B1%C5%9F%C4%B1qlar%C4%B1%20v%C9%99%20i%C5%9F%20t%C9%99klifinin%20qiym%C9%99tl%C9%99ndirilm%C9%99si%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></div></article></div></main></div></div><div data-view="1" hidden><div class="page"><main class="detail"><div class="detail__inner"><div class="detail__bar"><a class="btn btn--ghost btn--back" href="#/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Əsas səhifəyə qayıt</a></div><article class="panel"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><circle cx="12" cy="11.5" r="2.2"></circle><path d="M8.5 18c.5-2 1.8-3 3.5-3s3 1 3.5 3"></path></svg></span><span class="card__num">01</span></div><h1 class="panel__title">Peşəkar CV hazırlanması və təkmilləşdirilməsi</h1><p class="panel__text">CV işəgötürənin sizin haqqınızda ilk tanış olduğu məlumatlardan biridir. Səliqəsiz, natamam və ya düzgün qurulmayan CV bacarıqlarınızın və təcrübənizin lazımi şəkildə görünməsinə mane ola bilər.</p><p class="panel__text">Bu xidmətdə sizin təhsiliniz, iş təcrübəniz, bacarıqlarınız və digər məlumatlarınız əsasında peşəkar CV hazırlayırıq. Əgər artıq CV-niz varsa, onu nəzərdən keçirir, çatışmayan və düzəldilməli hissələri təkmilləşdiririk.</p><p class="panel__outcome"><strong>Xidmətin sonunda:</strong> Məlumatlarınıza uyğun hazırlanmış, səliqəli və iş müraciətlərində istifadə edə biləcəyiniz CV əldə edirsiniz.</p><div class="panel__foot"><span class="panel__price"><span class="panel__price-label">Qiymət:</span><span class="price"><span class="price__value">10</span><span class="price__unit">AZN</span></span></span><a class="btn" href="https://wa.me/994995178505?text=Salam.%20Pe%C5%9F%C9%99kar%20CV%20haz%C4%B1rlanmas%C4%B1%20v%C9%99%20t%C9%99kmill%C9%99%C5%9Fdirilm%C9%99si%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></article></div></main></div></div><div data-view="2" hidden><div class="page"><main class="detail"><div class="detail__inner"><div class="detail__bar"><a class="btn btn--ghost btn--back" href="#/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Əsas səhifəyə qayıt</a></div><article class="panel"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path><path d="m7.8 10.6 2.1 2.1 3.6-3.9"></path></svg></span><span class="card__num">02</span></div><h1 class="panel__title">Şəxsə uyğun vakansiyaların axtarışı</h1><p class="panel__text">İş elanlarının çox olması onların hamısının sizin üçün uyğun olduğu demək deyil. Bəzən insan saatlarla vakansiyalara baxır, amma öz təcrübəsinə, bacarıqlarına və maaş gözləntisinə uyğun iş tapa bilmir.</p><p class="panel__text">Bu xidmətdə sizdən istədiyimiz məlumatlara əsasən uyğun iş elanlarını axtarırıq. Təcrübənizi, bacarıqlarınızı, istədiyiniz vəzifəni, maaş gözləntinizi və digər tələblərinizi nəzərə alırıq.</p><p class="panel__outcome"><strong>Xidmətin sonunda:</strong> Meyarlarınıza uyğun tapılmış vakansiyaların siyahısını və müraciət edə biləcəyiniz elanların məlumatlarını əldə edirsiniz.</p><div class="panel__foot"><span class="panel__price"><span class="panel__price-label">Qiymət:</span><span class="price"><span class="price__value">15</span><span class="price__unit">AZN</span></span></span><a class="btn" href="https://wa.me/994995178505?text=Salam.%20%C5%9E%C9%99xs%C9%99%20uy%C4%9Fun%20vakansiyalar%C4%B1n%20axtar%C4%B1%C5%9F%C4%B1%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></article></div></main></div></div><div data-view="3" hidden><div class="page"><main class="detail"><div class="detail__inner"><div class="detail__bar"><a class="btn btn--ghost btn--back" href="#/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Əsas səhifəyə qayıt</a></div><article class="panel"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><path d="M12 20H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7l4 4v3"></path><path d="M13 3v4h4"></path><path d="M8.5 12H11M8.5 15.5H10.5"></path><path d="m21 13-7.5 7-1.2-3.3L9 15.5z"></path><path d="m21 13-8.7 3.7"></path></svg></span><span class="card__num">03</span></div><h1 class="panel__title">Vakansiyaya uyğun müraciət paketi</h1><p class="panel__text">Bəzən uyğun iş elanı tapılır, amma işəgötürənə necə müraciət etmək lazım olduğu bilinmir. Sadəcə CV göndərmək əvəzinə, vakansiyaya uyğun və düzgün hazırlanmış müraciət mətni göndərmək daha peşəkar görünməyinizə kömək edə bilər.</p><p class="panel__text">Bu xidmətdə seçdiyiniz vakansiyanı və CV-nizi nəzərdən keçiririk. Daha sonra həmin işə uyğun müraciət mətni və işəgötürənə göndərə biləcəyiniz hazır mesaj hazırlayırıq.</p><p class="panel__outcome"><strong>Xidmətin sonunda:</strong> Vakansiyaya uyğun müraciət mətni və göndərməyə hazır mesaj əldə edirsiniz.</p><div class="panel__foot"><span class="panel__price"><span class="panel__price-label">Qiymət:</span><span class="price"><span class="price__value">7</span><span class="price__unit">AZN</span></span></span><a class="btn" href="https://wa.me/994995178505?text=Salam.%20Vakansiyaya%20uy%C4%9Fun%20m%C3%BCraci%C9%99t%20paketi%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></article></div></main></div></div><div data-view="4" hidden><div class="page"><main class="detail"><div class="detail__inner"><div class="detail__bar"><a class="btn btn--ghost btn--back" href="#/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Əsas səhifəyə qayıt</a></div><article class="panel"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><g transform="translate(.5 4.5) scale(.8)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></g><path d="M14.5 3.5a6 6 0 0 1 6 6"></path><path d="M14.5 7a2.5 2.5 0 0 1 2.5 2.5"></path></svg></span><span class="card__num">04</span></div><h1 class="panel__title">Telefon müsahibəsinə hazırlıq</h1><p class="panel__text">İşəgötürənlər namizədlərlə ilk dəfə telefon vasitəsilə əlaqə saxlaya bilərlər. Bu danışıq zamanı təcrübəniz, əvvəlki iş yeriniz, maaş gözləntiniz və işə başlama imkanınız barədə suallar verilə bilər.</p><p class="panel__text">Bu xidmətdə müraciət etdiyiniz vəzifəni nəzərə alaraq telefon danışığında qarşınıza çıxa biləcək sualları müəyyənləşdiririk. Həmin suallara necə cavab verməli olduğunuzu sadə və aydın şəkildə izah edirik.</p><p class="panel__outcome"><strong>Xidmətin sonunda:</strong> Telefon müsahibəsində verilə biləcək suallara və cavablandırma qaydasına dair hazırlıq materialı əldə edirsiniz.</p><div class="panel__foot"><span class="panel__price"><span class="panel__price-label">Qiymət:</span><span class="price"><span class="price__value">7</span><span class="price__unit">AZN</span></span></span><a class="btn" href="https://wa.me/994995178505?text=Salam.%20Telefon%20m%C3%BCsahib%C9%99sin%C9%99%20haz%C4%B1rl%C4%B1q%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></article></div></main></div></div><div data-view="5" hidden><div class="page"><main class="detail"><div class="detail__inner"><div class="detail__bar"><a class="btn btn--ghost btn--back" href="#/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Əsas səhifəyə qayıt</a></div><article class="panel"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><path d="M4 4.5h10a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1H8.5L5.5 15v-3H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z"></path><path d="M18 9h1.5a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H18.5V20l-3-3.5H11a1 1 0 0 1-1-1V15"></path><path d="M6.5 8h5"></path></svg></span><span class="card__num">05</span></div><h1 class="panel__title">İş müsahibəsinə hazırlıq</h1><p class="panel__text">İş müsahibəsində namizədin yalnız təcrübəsi deyil, özünü necə təqdim etməsi və suallara necə cavab verməsi də əhəmiyyətlidir. Hazırlıqsız getmək bildiklərinizi düzgün ifadə etməyinizi çətinləşdirə bilər.</p><p class="panel__text">Bu xidmətdə müraciət etdiyiniz vəzifəyə uyğun mümkün müsahibə suallarını hazırlayırıq. Hər sual üçün nümunə cavablar təqdim edir və öz təcrübənizi daha düzgün ifadə etməyinizə kömək edirik.</p><p class="panel__outcome"><strong>Xidmətin sonunda:</strong> Müsahibəyə hazırlaşmaq üçün suallar, nümunə cavablar və faydalı tövsiyələr əldə edirsiniz.</p><div class="panel__foot"><span class="panel__price"><span class="panel__price-label">Qiymət:</span><span class="price"><span class="price__value">10</span><span class="price__unit">AZN</span></span></span><a class="btn" href="https://wa.me/994995178505?text=Salam.%20%C4%B0%C5%9F%20m%C3%BCsahib%C9%99sin%C9%99%20haz%C4%B1rl%C4%B1q%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></article></div></main></div></div><div data-view="6" hidden><div class="page"><main class="detail"><div class="detail__inner"><div class="detail__bar"><a class="btn btn--ghost btn--back" href="#/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Əsas səhifəyə qayıt</a></div><article class="panel"><div class="card__top"><span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="card__svg"><rect x="2" y="3" width="16" height="9" rx="1.5"></rect><circle cx="10" cy="7.5" r="2"></circle><path d="M5 7.5h.01M15 7.5h.01"></path><circle cx="17" cy="17" r="4.5"></circle><path d="m14.8 17 1.5 1.5 2.9-3"></path></svg></span><span class="card__num">06</span></div><h1 class="panel__title">Maaş danışıqları və iş təklifinin qiymətləndirilməsi</h1><p class="panel__text">İş təklifi aldıqda yalnız təklif olunan maaşa baxmaq kifayət deyil. İş saatları, vəzifələr, əlavə imkanlar və digər şərtlər də qərarınıza təsir edə bilər. Bəzən isə namizəd daha yaxşı maaş istəmək istəyir, amma bunu necə ifadə edəcəyini bilmir.</p><p class="panel__text">Bu xidmətdə aldığınız iş təklifini və sizin üçün vacib olan şərtləri nəzərdən keçiririk. Maaş barədə danışarkən hansı ifadələrdən istifadə edə biləcəyinizi və istəyinizi işəgötürənə necə peşəkar şəkildə çatdıracağınızı izah edirik.</p><p class="panel__outcome"><strong>Xidmətin sonunda:</strong> İş təklifini qiymətləndirmək üçün tövsiyələr və maaş danışıqlarında istifadə edə biləcəyiniz hazır ifadələr əldə edirsiniz.</p><div class="panel__foot"><span class="panel__price"><span class="panel__price-label">Qiymət:</span><span class="price"><span class="price__value">5</span><span class="price__unit">AZN</span></span></span><a class="btn" href="https://wa.me/994995178505?text=Salam.%20Maa%C5%9F%20dan%C4%B1%C5%9F%C4%B1qlar%C4%B1%20v%C9%99%20i%C5%9F%20t%C9%99klifinin%20qiym%C9%99tl%C9%99ndirilm%C9%99si%20xidm%C9%99tini%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"></path></svg>İndi sifariş et</a></div></article></div></main></div></div><script>
+var T={"1":"Peşəkar CV hazırlanması və təkmilləşdirilməsi — Karyera Dəstək","2":"Şəxsə uyğun vakansiyaların axtarışı — Karyera Dəstək","3":"Vakansiyaya uyğun müraciət paketi — Karyera Dəstək","4":"Telefon müsahibəsinə hazırlıq — Karyera Dəstək","5":"İş müsahibəsinə hazırlıq — Karyera Dəstək","6":"Maaş danışıqları və iş təklifinin qiymətləndirilməsi — Karyera Dəstək","":"Karyera Dəstək — İş Axtarışınızı Daha Asan Edin"};
+function route(){var m=location.hash.match(/^#\/xidmet\/(\d+)$/);var id=m&&T[m[1]]?m[1]:"";
+document.querySelectorAll("[data-view]").forEach(function(v){v.hidden=v.getAttribute("data-view")!==id});
+document.title=T[id];window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);route();</script></body></html>
